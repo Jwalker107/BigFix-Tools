@@ -1,4 +1,5 @@
-# bigfix_site_decode
+# BigFix-Tools
+
 
 Two small tools for working with BigFix **sites** — what a root server offers,
 what a client is told about them, and how to make the root gather one.
