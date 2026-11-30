@@ -1,0 +1,3 @@
+# Binary capture: never normalize line endings
+site_listing.bin binary
+*.bin binary
