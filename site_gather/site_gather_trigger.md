@@ -99,8 +99,10 @@ payload: 32 00 00 00 + 'http://sync.bigfix.com/cgi-bin/bfgather/bessupport'
 Then send it:
 
 ```
-$ python site_gather_trigger.py --update http://sync.bigfix.com/cgi-bin/bfgather/bessupport
-gather requested for http://sync.bigfix.com/cgi-bin/bfgather/bessupport -> HTTP 200
+
+$ python site_gather_trigger.py --update <http://sync.bigfix.com/cgi-bin/bfgather/bessupport>
+gather requested for <http://sync.bigfix.com/cgi-bin/bfgather/bessupport> -> HTTP 200
+
 ```
 
 ## The request payload
@@ -135,3 +137,13 @@ Non-ASCII URLs are rejected rather than silently encoded some other way.
 - Results are limited to what the configured operator can see. A non-master
   operator's site list is a subset, not the deployment's full list.
 - The script is read-only apart from `--update`; it never writes site content.
+
+# Alternatives
+
+See `site_gather_trigger.sh` for an example of using curl to trigger a site gather.  This performs a login with HTTP BASIC authentication, obtains a session token, and uses that token to POST the gather.
+
+An alternative to trigger a gather request for *all* sites, which does not require credentials:
+
+```
+curl -k https://bes-root.local:52311/cgi-bin/bfenterprise/BESGatherMirrorNew.exe/-triggergatherdb?trigger
+```
